@@ -9,17 +9,18 @@ interface CityTime {
   flag: string;
   timezone: string;
   timeStr: string;
+  currency: string;
+  currencyToInr: number;
 }
 
 export default function GlobalTimezoneBar() {
   const [times, setTimes] = useState<CityTime[]>([
-    { city: 'Chennai', country: 'India', flag: '🇮🇳', timezone: 'Asia/Kolkata', timeStr: '--:--' },
-    { city: 'Dubai', country: 'UAE', flag: '🇦🇪', timezone: 'Asia/Dubai', timeStr: '--:--' },
-    { city: 'Singapore', country: 'Singapore', flag: '🇸🇬', timezone: 'Asia/Singapore', timeStr: '--:--' },
-    { city: 'London', country: 'UK', flag: '🇬🇧', timezone: 'Europe/London', timeStr: '--:--' },
-    { city: 'New York', country: 'USA', flag: '🇺🇸', timezone: 'America/New_York', timeStr: '--:--' },
-    { city: 'San Jose', country: 'USA', flag: '🇺🇸', timezone: 'America/Los_Angeles', timeStr: '--:--' },
-    { city: 'Sydney', country: 'Australia', flag: '🇦🇺', timezone: 'Australia/Sydney', timeStr: '--:--' },
+    { city: 'Chennai', country: 'India', flag: '🇮🇳', timezone: 'Asia/Kolkata', timeStr: '--:--', currency: 'INR', currencyToInr: 1 },
+    { city: 'Dubai', country: 'UAE', flag: '🇦🇪', timezone: 'Asia/Dubai', timeStr: '--:--', currency: 'AED', currencyToInr: 23.6 },
+    { city: 'Singapore', country: 'Singapore', flag: '🇸🇬', timezone: 'Asia/Singapore', timeStr: '--:--', currency: 'SGD', currencyToInr: 65.2 },
+    { city: 'London', country: 'UK', flag: '🇬🇧', timezone: 'Europe/London', timeStr: '--:--', currency: 'GBP', currencyToInr: 110.4 },
+    { city: 'New York', country: 'USA', flag: '🇺🇸', timezone: 'America/New_York', timeStr: '--:--', currency: 'USD', currencyToInr: 86.8 },
+    { city: 'Sydney', country: 'Australia', flag: '🇦🇺', timezone: 'Australia/Sydney', timeStr: '--:--', currency: 'AUD', currencyToInr: 56.5 },
   ]);
 
   useEffect(() => {
@@ -59,19 +60,33 @@ export default function GlobalTimezoneBar() {
           </div>
 
           <div className="flex items-center gap-3.5 text-slate-300 text-[11px] whitespace-nowrap">
-            {times.slice(0, 5).map((item) => (
+            {times.slice(0, 5).map((item, index) => (
               <span key={item.city} className="flex items-center gap-1">
                 <span>{item.flag}</span>
-                <span className="text-slate-400">{item.city}:</span>
+                <span className="text-white">{item.city}:</span>
                 <span className="font-mono text-amber-300 font-semibold">{item.timeStr}</span>
+                <span
+                  className="text-[10px] text-emerald-300"
+                  title={`${item.currency} to INR exchange rate`}
+                >
+                  {item.currency}→₹{item.currencyToInr.toFixed(2)}
+                </span>
+                {index < 4 && <span className="text-slate-500 ml-2">|</span>}
               </span>
             ))}
             {/* Extended hubs on 2XL wide screens */}
-            {times.slice(5).map((item) => (
+            {times.slice(5).map((item, index, extendedTimes) => (
               <span key={item.city} className="hidden 2xl:flex items-center gap-1">
                 <span>{item.flag}</span>
-                <span className="text-slate-400">{item.city}:</span>
+                <span className="text-white">{item.city}:</span>
                 <span className="font-mono text-amber-300 font-semibold">{item.timeStr}</span>
+                <span
+                  className="text-[10px] text-emerald-300"
+                  title={`${item.currency} to INR exchange rate`}
+                >
+                  {item.currency}→₹{item.currencyToInr.toFixed(2)}
+                </span>
+                {index < extendedTimes.length - 1 && <span className="text-slate-500 ml-2">|</span>}
               </span>
             ))}
           </div>
@@ -81,7 +96,7 @@ export default function GlobalTimezoneBar() {
         <div className="flex items-center gap-3 text-[11px] shrink-0">
           <div className="hidden lg:flex items-center gap-1.5 text-emerald-300">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-            <span>100% CMDA & DTCP • RERA Registered</span>
+            <span>Verified Legal Review • Remote PoA Support</span>
           </div>
           <span className="hidden sm:inline text-slate-600">|</span>
           <a
