@@ -32,7 +32,7 @@ export default function CuratedProperties() {
   const [selectedCity, setSelectedCity] = useState<string>('All');
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>('USD');
 
-  const cities = ['All', 'Chennai', 'Coimbatore', 'Hosur', 'Madurai & Trichy'];
+  const cities = ['All', 'Chennai', 'Mahabalipuram', 'Coimbatore', 'Hosur', 'Madurai & Trichy'];
 
   const filteredProperties =
     selectedCity === 'All'

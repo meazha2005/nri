@@ -1,0 +1,68 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Commit and push currency ticker changes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Review currency ticker diff",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"diff",
+				"--",
+				"src/components/GlobalTimezoneBar.tsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage global timezone bar",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"--",
+				"src/components/GlobalTimezoneBar.tsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit global timezone bar",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-c",
+				"core.autocrlf=true",
+				"commit",
+				"-m",
+				"Update global desk currency ticker",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push global timezone bar",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"master"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

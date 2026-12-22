@@ -68,15 +68,21 @@ export default function HeroSection() {
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-                <strong className="text-slate-900 font-semibold">Buy verified plots &amp; luxury villas</strong> or{' '}
+                <strong className="text-slate-900 font-semibold">You want to buy verified approved plots &amp; luxury villas</strong> or{' '}
                 <strong className="text-emerald-600 font-semibold">sell ancestral land &amp; property</strong> — 100% remotely,
                 with High Court legal vetting, Remote Power of Attorney, fair market valuation, and seamless FEMA repatriation.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                We do full <span className="font-semibold text-slate-900">NRI advisory</span> — from legal due diligence and documentation to property purchase, sale, registration, and repatriation support for clients across the globe.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                We proudly support both <span className="font-semibold text-slate-900">NRIs</span> and <span className="font-semibold text-slate-900">Indian residents</span> who want a secure, transparent property experience in Tamil Nadu.
               </p>
               {/* City Tags */}
               <div className="flex flex-wrap gap-2 pt-1">
                 {['Chennai', 'Mahabalipuram', 'Coimbatore', 'Madurai', 'Hosur', 'Trichy'].map((city) => (
-                  <span key={city} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-emerald-700 text-xs font-semibold backdrop-blur-sm">
-                    <MapPin className="w-3 h-3" />
+                  <span key={city} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600/90 border border-emerald-400/60 text-white text-xs font-semibold shadow-sm shadow-emerald-900/20 backdrop-blur-sm">
+                    <MapPin className="w-3 h-3 text-white" />
                     {city}
                   </span>
                 ))}

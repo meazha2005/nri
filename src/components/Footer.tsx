@@ -60,12 +60,12 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
               The premier trusted real estate bridge for Tamil diaspora across the US, UK, UAE, Singapore, 
               Malaysia, and Australia. Backed by Sri Thirumagal Builders Group with decades of proven 
-              excellence, 100% verified CMDA/DTCP plots, luxury villas, remote PoA registration, and complete asset protection.
+              excellence, verified land opportunities, remote PoA registration, and complete asset protection.
             </p>
 
             <div className="flex items-center gap-3 text-xs text-emerald-400 pt-1">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>Registered Under Tamil Nadu RERA Standards</span>
+              <span>Legal Guidance & Documentation Support</span>
             </div>
           </div>
 
@@ -178,8 +178,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <a href="mailto:desk@tamilnriproperty.com" className="hover:text-emerald-400 transition-colors">
-                  desk@tamilnriproperty.com
+                <a href="mailto:tamilnriproperty@gmail.com" className="hover:text-emerald-400 transition-colors">
+                  tamilnriproperty@gmail.com
                 </a>
               </li>
             </ul>
